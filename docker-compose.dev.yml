@@ -1,0 +1,36 @@
+# Compose ligero para desarrollo local (solo levanta las 2 bases de datos PostgreSQL)
+# Uso: docker compose -f docker-compose.dev.yml up -d
+services:
+  postgres-app:
+    image: postgres:16-alpine
+    container_name: plpgsql-dev-app
+    environment:
+      POSTGRES_DB: plpgsql_academy
+      POSTGRES_USER: academy_app
+      POSTGRES_PASSWORD: academy_app_pass_dev
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_app_dev:/var/lib/postgresql/data
+
+  postgres-sandbox:
+    image: postgres:16-alpine
+    container_name: plpgsql-dev-sandbox
+    environment:
+      POSTGRES_DB: plpgsql_sandbox
+      POSTGRES_USER: sandbox_admin
+      POSTGRES_PASSWORD: sandbox_admin_pass_dev
+      SANDBOX_RUNNER_USER: sandbox_runner
+      SANDBOX_RUNNER_PASSWORD: sandbox_runner_pass_dev
+    ports:
+      - "5433:5432"
+    volumes:
+      - ./infra/sandbox-init/01-init-sandbox.sh:/docker-entrypoint-initdb.d/01-init-sandbox.sh:ro
+      - postgres_sandbox_dev:/var/lib/postgresql/data
+    mem_limit: 512m
+    cpus: 1.0
+    pids_limit: 120
+
+volumes:
+  postgres_app_dev:
+  postgres_sandbox_dev:

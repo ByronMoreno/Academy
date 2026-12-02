@@ -1,0 +1,48 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: plpgsql-academy
+  datasource:
+    url: ${APP_DB_URL:jdbc:postgresql://localhost:5432/plpgsql_academy}
+    username: ${APP_DB_USER:academy_app}
+    password: ${APP_DB_PASSWORD:academy_app_pass_dev}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 15
+      minimum-idle: 3
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: false
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+
+app:
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost,http://localhost:5173,http://localhost:3000}
+  jwt:
+    secret: ${JWT_SECRET:dev-only-jwt-secret-key-change-in-production-contabo-vps-2026-64chars}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+  default-teacher:
+    email: ${DEFAULT_TEACHER_EMAIL:docente@yavirac.edu.ec}
+    password: ${DEFAULT_TEACHER_PASSWORD:Docente2026!}
+    full-name: ${DEFAULT_TEACHER_NAME:Prof. Administración PostgreSQL}
+  sandbox:
+    url: ${SANDBOX_DB_URL:jdbc:postgresql://localhost:5433/plpgsql_sandbox}
+    admin-username: ${SANDBOX_ADMIN_USER:sandbox_admin}
+    admin-password: ${SANDBOX_ADMIN_PASSWORD:sandbox_admin_pass_dev}
+    runner-username: ${SANDBOX_RUNNER_USER:sandbox_runner}
+    runner-password: ${SANDBOX_RUNNER_PASSWORD:sandbox_runner_pass_dev}
+    statement-timeout-ms: ${SANDBOX_STATEMENT_TIMEOUT_MS:3000}
+    lock-timeout-ms: ${SANDBOX_LOCK_TIMEOUT_MS:1000}
+    max-rows: 200
+    max-notices: 100
+    max-code-length: 16000
