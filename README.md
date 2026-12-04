@@ -28,15 +28,6 @@ Basado en reglas locales sobre `SQLSTATE` y patrones de PL/pgSQL (`2F005` falta 
 
 ---
 
-## Cuentas iniciales (creadas automáticamente)
-
-| Rol | Correo | Contraseña por defecto |
-| :--- | :--- | :--- |
-| **Docente** | `docente@yavirac.edu.ec` | `Docente2026!` |
-| **Estudiante Demo** | `estudiante@yavirac.edu.ec` | `Estudiante2026!` |
-
-> **Importante:** cambia `DEFAULT_TEACHER_PASSWORD`, las contraseñas de base de datos y `JWT_SECRET` en `.env` antes de publicar en producción.
-
 ---
 
 ## Ejecución local rápida (Docker Compose)
